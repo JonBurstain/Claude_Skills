@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Claude Super-Skills Directory</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #1a1d27;
+      --surface2: #222638;
+      --border: #2e3354;
+      --accent: #7c6af7;
+      --accent2: #5eead4;
+      --text: #e2e8f0;
+      --muted: #8892b0;
+      --tag-bg: #1e2240;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      padding: 40px 20px 80px;
+    }
+
+    header {
+      text-align: center;
+      max-width: 860px;
+      margin: 0 auto 52px;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      background: linear-gradient(135deg, #fff 30%, var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin-top: 12px;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      color: var(--accent2);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .icon {
+      font-size: 1.8rem;
+      min-width: 44px;
+      height: 44px;
+      background: var(--surface2);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+    }
+
+    .card-title-group h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .domain-tag {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .summary {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+    }
+
+    .use-cases-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 8px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tag {
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.72rem;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    .table-section {
+      max-width: 1200px;
+      margin: 60px auto 0;
+    }
+
+    .table-section h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    thead th {
+      background: var(--surface2);
+      color: var(--accent2);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 14px 18px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s;
+    }
+
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: var(--surface2); }
+
+    tbody td {
+      padding: 14px 18px;
+      color: var(--text);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+
+    tbody td:first-child {
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    tbody td:nth-child(2) {
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    tbody td:nth-child(3) { color: var(--muted); }
+
+    footer {
+      text-align: center;
+      margin-top: 60px;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    footer a {
+      color: var(--accent2);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <div class="logo-icon">⚡</div>
+    </div>
+    <div class="badge">Super-Skills Directory</div>
+    <h1>Claude Code Super-Skills</h1>
+    <p class="subtitle">10 domain-expert skill files loaded into Claude Code — each one merging<br>Perplexity Computer capabilities with Claude's engineering toolkit.</p>
+  </header>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-header">
+        <div class="icon">🤖</div>
+        <div class="card-title-group">
+          <h2>AI Agent Builder</h2>
+          <span class="domain-tag">AI / ML Engineering</span>
+        </div>
+      </div>
+      <p class="summary">Design, build, and deploy AI agents — from simple tool-calling bots to production multi-agent systems. Covers ReAct/Plan-Execute architectures, MCP server development, RAG pipeline construction, subagent orchestration, and prompt optimization.</p>
+      <div class="divider"></div>
+      <div>
+        <div class="use-cases-label">Use Cases</div>
+        <div class="tags">
+          <span class="tag">Build MCP servers</span>
+          <span class="tag">Design RAG pipelines</span>
+          <span class="tag">Orchestrate subagents</span>
+          <span class="tag">Parallel agent dispatch</span>
+          <span class="tag">Prompt optimization</span>
+          <span class="tag">Agent monitoring</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="icon">💻</div>
+        <div class="card-title-group">
+          <h2>Dev &amp; Engineering</h2>
+          <span class="domain-tag">Full-Stack Development</span>
+        </div>
+      </div>
+      <p class="summary">Full software development lifecycle coverage — architecture, frontend (React/Next.js), backend (REST/GraphQL), testing (TDD, Playwright), debugging, DevOps (CI/CD, Terraform), security (SAST, STRIDE threat modeling), and code review.</p>
+      <div class="divider"></div>
+      <div>
+        <div class="use-cases-label">Use Cases</div>
+        <div class="tags">
+          <span class="tag">System architecture</span>
+          <span class="tag">Write & debug code</span>
+          <span class="tag">CI/CD pipelines</span>
+          <span class="tag">Security scanning</span>
+          <span class="tag">Code review</span>
+          <span class="tag">TDD workflows</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="icon">📣</div>
+        <div class="card-title-group">
+          <h2>Marketing</h2>
+          <span class="domain-tag">Marketing &amp; Growth</span>
+        </div>
+      </div>
+      <p class="summary">End-to-end marketing playbook covering campaign planning, brand voice, SEO, content creation (blogs, video scripts, social captions), competitive intelligence, performance analytics (attribution, cohort analysis), ASO, and PR/crisis comms.</p>
+      <div class="divider"></div>
+      <div>
+        <div class="use-cases-label">Use Cases</div>
+        <div class="tags">
+          <span class="tag">Campaign briefs</span>
+          <span class="tag">SEO content</span>
+          <span class="tag">Brand guidelines</span>
+          <span class="tag">Competitor analysis</span>
+          <span class="tag">App Store Optimization</span>
+          <span class="tag">Press releases</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="icon">💼</div>
+        <div class="card-title-group">
+          <h2>Sales</h2>
+          <span class="domain-tag">Sales &amp; Revenue</span>
+        </div>
+      </div>
+      <p class="summary">Complete sales operating system from prospecting to close. Account research, personalized outreach (AIDA sequences), battlecard creation, call prep for discovery/demo/negotiation, deal prioritization with RICE scoring, and pipeline management.</p>
+      <div class="divider"></div>
+      <div>
+        <div class="use-cases-label">Use Cases</div>
+        <div class="tags">
+          <span class="tag">Account research</span>
+          <span class="tag">Draft outreach</span>
+          <span class="tag">Competitive battlecards</span>
+          <span class="tag">Call prep</span>
+          <span class="tag">Deal prioritization</span>
+          <span class="tag">Daily sales briefing</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="icon">📊</div>
+        <div class="card-title-group">
+          <h2>Finance</h2>
+          <span class="domain-tag">Finance &amp; Accounting</span>
+        </div>
+      </div>
+      <p class="summary">Full-spectrum finance skill from journal entries and GAAP financial statements through DCF valuation and comparable-company analysis, to ML-powered revenue forecasting, ETL/data pipelines (Airflow, dbt, Spark), and invoice processing automation.</p>
+      <div class="divider"></div>
+      <div>
+        <div class="use-cases-label">Use Cases</div>
+        <div class="tags">
+          <span class="tag">Financial statements</span>
+          <span class="tag">Month-end close</span>
+          <span class="tag">Variance analysis</span>
+          <span class="tag">Audit & SOX prep</span>
+          <span class="tag">Investment research</span>
+          <span class="tag">ML forecasting</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="icon">⚖️</div>
+        <div class="card-title-group">
+          <h2>Legal</h2>
+          <span class="domain-tag">Legal Operations</span>
+        </div>
+      </div>
+      <p class="summary">In-house legal operations reference covering contract clause-by-clause review and redlining, NDA triage (GREEN/YELLOW/RED), GDPR/CCPA compliance, risk assessment matrices, legal writing, canned response templates (DSR, subpoena, holds), and meeting briefings.</p>
+      <div class="divider"></div>
+      <div>
+        <div class="use-cases-label">Use Cases</div>
+        <div class="tags">
+          <span class="tag">Contract review</span>
+          <span class="tag">NDA screening</span>
+          <span class="tag">GDPR / CCPA compliance</span>
+          <span class="tag">Risk assessment</span>
+          <span class="tag">Legal drafting</span>
+          <span class="tag">Data subject requests</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="icon">🗺️</div>
+        <div class="card-title-group">
+          <h2>Product Management</h2>
+          <span class="domain-tag">Product &amp; UX</span>
+        </div>
+      </div>
+      <p class="summary">Complete PM toolkit — PRDs and feature specs, roadmap prioritization (RICE/MoSCoW/ICE), sprint and agile ceremonies, OKR-aligned metrics, UX research and persona generation, UI design systems, competitive analysis, and stakeholder communications.</p>
+      <div class="divider"></div>
+      <div>
+        <div class="use-cases-label">Use Cases</div>
+        <div class="tags">
+          <span class="tag">Write PRDs</span>
+          <span class="tag">Roadmap planning</span>
+          <span class="tag">Sprint management</span>
+          <span class="tag">OKRs & metrics</span>
+          <span class="tag">User research</span>
+          <span class="tag">Stakeholder updates</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="icon">🎧</div>
+        <div class="card-title-group">
+          <h2>Operations &amp; CX</h2>
+          <span class="domain-tag">Ops &amp; Customer Experience</span>
+        </div>
+      </div>
+      <p class="summary">Support and operations excellence covering ticket triage (P1–P4 priority framework), customer response drafting by channel, escalation management, knowledge base article writing, project portfolio management, sprint ops, file organization, and invoice processing.</p>
+      <div class="divider"></div>
+      <div>
+        <div class="use-cases-label">Use Cases</div>
+        <div class="tags">
+          <span class="tag">Ticket triage</span>
+          <span class="tag">Customer responses</span>
+          <span class="tag">Escalation workflows</span>
+          <span class="tag">KB article writing</span>
+          <span class="tag">Project management</span>
+          <span class="tag">File organization</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="icon">🔬</div>
+        <div class="card-title-group">
+          <h2>Research &amp; Knowledge</h2>
+          <span class="domain-tag">Research &amp; Data</span>
+        </div>
+      </div>
+      <p class="summary">Deep research and knowledge management — multi-tier research workflows, knowledge graph construction from documents, content extraction (articles, YouTube transcripts, PDFs), statistical analysis, data visualization, RAG system building, and creative brainstorming.</p>
+      <div class="divider"></div>
+      <div>
+        <div class="use-cases-label">Use Cases</div>
+        <div class="tags">
+          <span class="tag">Deep research</span>
+          <span class="tag">Literature reviews</span>
+          <span class="tag">Knowledge graphs</span>
+          <span class="tag">Data exploration</span>
+          <span class="tag">Statistical analysis</span>
+          <span class="tag">RAG systems</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="icon">🎨</div>
+        <div class="card-title-group">
+          <h2>Content &amp; Creative</h2>
+          <span class="domain-tag">Creative Studio</span>
+        </div>
+      </div>
+      <p class="summary">Full creative production studio — visual design (canvas, algorithmic/generative art), brand identity and guidelines, frontend design (React/TypeScript/shadcn), content writing (blogs, video scripts, copy frameworks), content calendar strategy, and prompt engineering for image/video/audio generation.</p>
+      <div class="divider"></div>
+      <div>
+        <div class="use-cases-label">Use Cases</div>
+        <div class="tags">
+          <span class="tag">Brand guidelines</span>
+          <span class="tag">Visual design</span>
+          <span class="tag">Content calendars</span>
+          <span class="tag">Copywriting</span>
+          <span class="tag">Generative art</span>
+          <span class="tag">Image/video prompts</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Summary Table -->
+  <div class="table-section">
+    <h2>Quick Reference Table</h2>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Skill</th>
+            <th>Domain</th>
+            <th>What It Helps Claude Do</th>
+            <th>Top Use Cases</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>AI Agent Builder</td>
+            <td>AI / ML Engineering</td>
+            <td>Design and build AI agents, MCP servers, RAG pipelines, and multi-agent systems with production-grade patterns</td>
+            <td>Build MCP tools, orchestrate subagents, optimize prompts, deploy agent workflows</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Dev &amp; Engineering</td>
+            <td>Full-Stack Development</td>
+            <td>Full SDLC coverage — architecture, frontend, backend, testing, DevOps, security scanning, and code review</td>
+            <td>Write/debug code, system design, CI/CD, TDD, threat modeling, PR review</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Marketing</td>
+            <td>Marketing &amp; Growth</td>
+            <td>Plan and execute campaigns, create SEO content, build brand voice, analyze competitors, and run analytics</td>
+            <td>Campaign briefs, blog posts, social captions, competitor battlecards, attribution modeling</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Sales</td>
+            <td>Sales &amp; Revenue</td>
+            <td>Research accounts, draft personalized outreach, prep for calls, score deals, and manage pipeline</td>
+            <td>Account intel, email sequences, call prep, deal prioritization, daily briefings</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>Finance</td>
+            <td>Finance &amp; Accounting</td>
+            <td>Produce financial statements, manage close, run variance analysis, build DCF models, and automate data pipelines</td>
+            <td>Month-end close, audit prep, investment research, ML forecasting, invoice processing</td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td>Legal</td>
+            <td>Legal Operations</td>
+            <td>Review and redline contracts, triage NDAs, assess compliance risk, and draft legal communications</td>
+            <td>Contract review, NDA screening, GDPR compliance, risk memos, data subject requests</td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td>Product Management</td>
+            <td>Product &amp; UX</td>
+            <td>Write PRDs, build roadmaps, run agile ceremonies, define OKRs, synthesize user research, and communicate with stakeholders</td>
+            <td>Feature specs, roadmap prioritization, sprint planning, user personas, competitive analysis</td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td>Operations &amp; CX</td>
+            <td>Ops &amp; Customer Experience</td>
+            <td>Triage support tickets, draft customer responses, manage escalations, write KB articles, and run project portfolios</td>
+            <td>Support triage, customer comms, escalation handling, KB management, sprint ops</td>
+          </tr>
+          <tr>
+            <td>9</td>
+            <td>Research &amp; Knowledge</td>
+            <td>Research &amp; Data</td>
+            <td>Conduct deep research, build knowledge graphs from documents, analyze data, run statistics, and set up RAG systems</td>
+            <td>Literature reviews, competitive research, data profiling, knowledge synthesis, RAG pipelines</td>
+          </tr>
+          <tr>
+            <td>10</td>
+            <td>Content &amp; Creative</td>
+            <td>Creative Studio</td>
+            <td>Create brand identities, write content across formats, design interfaces, generate art, and plan content calendars</td>
+            <td>Brand guidelines, blog/social content, visual design, copywriting, content strategy</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <footer>
+    <p>Skills sourced from <a href="https://github.com/get-zeked/perplexity-super-skills" target="_blank">get-zeked/perplexity-super-skills</a> &nbsp;·&nbsp; Stored in <a href="https://github.com/JonBurstain/Claude_Skills" target="_blank">JonBurstain/Claude_Skills</a></p>
+  </footer>
+
+</body>
+</html>
