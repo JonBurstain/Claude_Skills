@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anthropic Official Skills — Claude Code</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #1a1d27;
+      --surface2: #222638;
+      --border: #2e3354;
+      --accent: #7c6af7;
+      --accent2: #5eead4;
+      --text: #e2e8f0;
+      --muted: #8892b0;
+      --tag-bg: #1e2240;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      padding: 40px 20px 80px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 40px;
+    }
+
+    nav a {
+      text-decoration: none;
+      padding: 8px 20px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: var(--surface);
+      transition: all 0.2s;
+    }
+
+    nav a:hover { border-color: var(--accent); color: var(--text); }
+    nav a.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    header {
+      text-align: center;
+      max-width: 860px;
+      margin: 0 auto 52px;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #e07b39, #e85d75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      background: linear-gradient(135deg, #fff 30%, #e07b39);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin-top: 12px;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(224, 123, 57, 0.1);
+      border: 1px solid rgba(224, 123, 57, 0.3);
+      color: #e07b39;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+    }
+
+    .section-label {
+      max-width: 1200px;
+      margin: 0 auto 16px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0 4px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto 48px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .card:hover {
+      border-color: #e07b39;
+      transform: translateY(-2px);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .icon {
+      font-size: 1.8rem;
+      min-width: 44px;
+      height: 44px;
+      background: var(--surface2);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+    }
+
+    .card-title-group h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .domain-tag {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #e07b39;
+    }
+
+    .summary {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+    }
+
+    .use-cases-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 8px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tag {
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.72rem;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    .table-section {
+      max-width: 1200px;
+      margin: 60px auto 0;
+    }
+
+    .table-section h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    thead th {
+      background: var(--surface2);
+      color: var(--accent2);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 14px 18px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s;
+    }
+
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: var(--surface2); }
+
+    tbody td {
+      padding: 14px 18px;
+      color: var(--text);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+
+    tbody td:first-child { font-weight: 600; white-space: nowrap; }
+    tbody td:nth-child(2) { color: #e07b39; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; white-space: nowrap; }
+    tbody td:nth-child(3) { color: var(--muted); }
+
+    footer {
+      text-align: center;
+      margin-top: 60px;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    footer a { color: var(--accent2); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <div class="logo-icon">🅰</div>
+    </div>
+    <div class="badge">Official Anthropic Skills</div>
+    <h1>Anthropic Official Skills</h1>
+    <p class="subtitle">17 skills built and maintained by Anthropic — sourced from<br><a href="https://github.com/anthropics/skills" target="_blank" style="color: #e07b39; text-decoration:none;">github.com/anthropics/skills</a></p>
+  </header>
+
+  <nav>
+    <a href="index.html">Super-Skills (10)</a>
+    <a href="anthropic-skills.html" class="active">Anthropic Official (17)</a>
+  </nav>
+
+  <!-- Documents -->
+  <div class="section-label">Documents & Office</div>
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-header">
+        <div class="icon">📄</div>
+        <div class="card-title-group">
+          <h2>PDF</h2>
+          <span class="domain-tag">Document Processing</span>
+        </div>
+      </div>
+      <p class="summary">Read, extract, summarize, and analyze PDF files. Parse text, tables, and structure from PDFs to answer questions, extract data, or generate summaries from document content.</p>
+      <div class="divider"></div>
+      <div>
+        <div class="use-cases-label">Use Cases</div>
+        <div class="tags">
+          <span class="tag">Extract PDF text</span>
+          <span class="tag">Summarize reports</span>
+          <span class="tag">Parse tables</span>
+          <span class="tag">Answer PDF questions</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="icon">📝</div>
+        <div class="card-title-group">
+          <h2>DOCX</h2>
+          <span class="domain-tag">Document Creation</span>
+        </div>
+      </div>
+      <p class="summary">Create and edit Microsoft Word documents (.docx). Generate structured documents with headings, tables, lists, and formatting — output ready-to-use Word files programmatically.</p>
+      <div class="divider"></div>
+      <div>
+        <div class="use-cases-label">Use Cases</div>
+        <div class="tags">
+          <span class="tag">Generate Word docs</span>
+          <span class="tag">Format reports</span>
+          <span class="tag">Create templates</span>
+          <span class="tag">Structured documents</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="icon">📊</div>
+        <div class="card-title-group">
+          <h2>XLSX</h2>
+          <span class="domain-tag">Spreadsheet Creation</span>
+        </div>
+      </div>
+      <p class="summary">Create and edit Microsoft Excel spreadsheets (.xlsx). Generate data tables, formulas, charts, and multi-sheet workbooks — output real Excel files from any data source.</p>
+      <div class="divider"></div>
+      <div>
+        <div class="use-cases-label">Use Cases</div>
+        <div class="tags">
+          <span class="tag">Generate spreadsheets</span>
+          <span class="tag">Data tables</span>
+          <span class="tag">Financial models</span>
+          <span class="tag">Multi-sheet workbooks</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="icon">📊</div>
+        <div class="card-title-group">
+          <h2>PPTX</h2>
+          <span class="domain-tag">Presentation Creation</span>
+        </div>
+      </div>
+      <p class="summary">Create and edit Microsoft PowerPoint presentations (.pptx). Build slide decks with layouts, text, images, charts, and speaker notes — output real .pptx files from outlines or data.</p>
+      <div class="divider"></div>
+      <div>
+        <div class="use-cases-label">Use Cases</div>
+        <div class="tags">
+          <span class="tag">Build slide decks</span>
+          <span class="tag">Executive presentations</span>
+          <span class="tag">Data visualizations</span>
+          <span class="tag">Speaker notes</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="icon">✍️</div>
+        <div class="card-title-group">
+          <h2>Doc Co-authoring</h2>
+          <span class="domain-tag">Collaborative Writing</span>
+        </div>
+      </div>
+      <p class="summary">Collaborate on document writing with Claude as a co-author. Iterate on drafts, maintain consistent voice, improve structure, and refine content across long-form documents.</p>
+      <div class="divider"></div>
+      <div>
+        <div class="use-cases-label">Use Cases</div>
+        <div class="tags">
+          <span class="tag">Draft documents</span>
+          <span class="tag">Iterate on content</span>
+          <span class="tag">Voice consistency</span>
+          <span class="tag">Long-form writing</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="icon">📢</div>
+        <div class="card-title-group">
+          <h2>Internal Comms</h2>
+          <span class="domain-tag">Communications Writing</span>
+        </div>
+      </div>
+      <p class="summary">Write clear, professional internal communications — team updates, announcements, all-hands summaries, Slack messages, and leadership memos tailored to the right audience and tone.</p>
+      <div class="divider"></div>
+      <div>
+        <div class="use-cases-label">Use Cases</div>
+        <div class="tags">
+          <span class="tag">Team announcements</span>
+          <span class="tag">Leadership memos</span>
+          <span class="tag">All-hands summaries</span>
+          <span class="tag">Slack messages</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Design -->
+  <div class="section-label">Design & Creative</div>
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-header">
+        <div class="icon">🎨</div>
+        <div class="card-title-group">
+          <h2>Canvas Design</h2>
+          <span class="domain-tag">Visual Design</span>
+        </div>
+      </div>
+      <p class="summary">Create programmatic, print-quality visual layouts using Python (reportlab/matplotlib). Design posters, infographics, multi-page layouts, and data visualizations output as PNG or PDF.</p>
+      <div class="divider"></div>
+      <div>
+        <div class="use-cases-label">Use Cases</div>
+        <div class="tags">
+          <span class="tag">Print-quality layouts</span>
+          <span class="tag">Infographics</span>
+          <span class="tag">Data posters</span>
+          <span class="tag">Multi-page designs</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="icon">🖼️</div>
+        <div class="card-title-group">
+          <h2>Algorithmic Art</h2>
+          <span class="domain-tag">Generative Art</span>
+        </div>
+      </div>
+      <p class="summary">Create generative and procedural art using p5.js with seeded randomness, particle systems, and mathematical patterns. Build reproducible, Art Blocks–style generative collections.</p>
+      <div class="divider"></div>
+      <div>
+        <div class="use-cases-label">Use Cases</div>
+        <div class="tags">
+          <span class="tag">Generative art</span>
+          <span class="tag">Particle systems</span>
+          <span class="tag">p5.js sketches</span>
+          <span class="tag">NFT collections</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="icon">🎭</div>
+        <div class="card-title-group">
+          <h2>Brand Guidelines</h2>
+          <span class="domain-tag">Brand Identity</span>
+        </div>
+      </div>
+      <p class="summary">Build comprehensive brand identity systems — color palettes, typography, logo usage rules, voice and tone guides, and design token systems that ensure consistency across all touchpoints.</p>
+      <div class="divider"></div>
+      <div>
+        <div class="use-cases-label">Use Cases</div>
+        <div class="tags">
+          <span class="tag">Brand identity</span>
+          <span class="tag">Color systems</span>
+          <span class="tag">Style guides</span>
+          <span class="tag">Design tokens</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="icon">🎨</div>
+        <div class="card-title-group">
+          <h2>Theme Factory</h2>
+          <span class="domain-tag">Design Systems</span>
+        </div>
+      </div>
+      <p class="summary">Generate complete design theme systems — color tokens, spacing scales, typography ramps, dark/light mode variants, and CSS/Tailwind variable sets ready for production use.</p>
+      <div class="divider"></div>
+      <div>
+        <div class="use-cases-label">Use Cases</div>
+        <div class="tags">
+          <span class="tag">Theme generation</span>
+          <span class="tag">CSS variables</span>
+          <span class="tag">Dark/light modes</span>
+          <span class="tag">Tailwind config</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="icon">💬</div>
+        <div class="card-title-group">
+          <h2>Slack GIF Creator</h2>
+          <span class="domain-tag">Creative / Fun</span>
+        </div>
+      </div>
+      <p class="summary">Create animated GIFs for Slack using Python PIL with easing functions and frame compositing. Generate custom reaction GIFs, animations, and looping visuals for team communication.</p>
+      <div class="divider"></div>
+      <div>
+        <div class="use-cases-label">Use Cases</div>
+        <div class="tags">
+          <span class="tag">Animated GIFs</span>
+          <span class="tag">Slack reactions</span>
+          <span class="tag">Custom animations</span>
+          <span class="tag">Looping visuals</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Building & Engineering -->
+  <div class="section-label">Building & Engineering</div>
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-header">
+        <div class="icon">🖥️</div>
+        <div class="card-title-group">
+          <h2>Frontend Design</h2>
+          <span class="domain-tag">UI Engineering</span>
+        </div>
+      </div>
+      <p class="summary">Build distinctive, production-grade frontend interfaces with high design quality. Creates creative, polished React/TypeScript code with shadcn/ui that avoids generic AI aesthetics.</p>
+      <div class="divider"></div>
+      <div>
+        <div class="use-cases-label">Use Cases</div>
+        <div class="tags">
+          <span class="tag">React components</span>
+          <span class="tag">UI design systems</span>
+          <span class="tag">shadcn/ui</span>
+          <span class="tag">Production interfaces</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="icon">🌐</div>
+        <div class="card-title-group">
+          <h2>Web Artifacts Builder</h2>
+          <span class="domain-tag">Interactive Web Apps</span>
+        </div>
+      </div>
+      <p class="summary">Create self-contained, interactive single-file HTML web apps and explorers. Build visual playgrounds, data explorers, concept maps, and interactive tools — no dependencies required.</p>
+      <div class="divider"></div>
+      <div>
+        <div class="use-cases-label">Use Cases</div>
+        <div class="tags">
+          <span class="tag">Interactive demos</span>
+          <span class="tag">Data explorers</span>
+          <span class="tag">Visual playgrounds</span>
+          <span class="tag">Self-contained tools</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="icon">🧪</div>
+        <div class="card-title-group">
+          <h2>Webapp Testing</h2>
+          <span class="domain-tag">QA & Testing</span>
+        </div>
+      </div>
+      <p class="summary">End-to-end web application testing workflows using Playwright. Write, run, and debug browser automation tests, visual regression checks, and accessibility audits for web apps.</p>
+      <div class="divider"></div>
+      <div>
+        <div class="use-cases-label">Use Cases</div>
+        <div class="tags">
+          <span class="tag">E2E testing</span>
+          <span class="tag">Playwright scripts</span>
+          <span class="tag">Visual regression</span>
+          <span class="tag">Accessibility audits</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="icon">🔌</div>
+        <div class="card-title-group">
+          <h2>MCP Builder</h2>
+          <span class="domain-tag">Tool Development</span>
+        </div>
+      </div>
+      <p class="summary">Build Model Context Protocol (MCP) servers and tools that extend Claude's capabilities. Design, implement, and deploy custom tools Claude can call — APIs, databases, file systems, and more.</p>
+      <div class="divider"></div>
+      <div>
+        <div class="use-cases-label">Use Cases</div>
+        <div class="tags">
+          <span class="tag">Build MCP servers</span>
+          <span class="tag">Custom tool design</span>
+          <span class="tag">API integrations</span>
+          <span class="tag">Claude extensions</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="icon">🤖</div>
+        <div class="card-title-group">
+          <h2>Claude API</h2>
+          <span class="domain-tag">AI Development</span>
+        </div>
+      </div>
+      <p class="summary">Build applications using the Claude API and Anthropic SDK. Covers authentication, message formatting, streaming, tool use, vision, batching, and best practices for production API integrations.</p>
+      <div class="divider"></div>
+      <div>
+        <div class="use-cases-label">Use Cases</div>
+        <div class="tags">
+          <span class="tag">Claude API apps</span>
+          <span class="tag">Streaming responses</span>
+          <span class="tag">Tool use</span>
+          <span class="tag">Anthropic SDK</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="icon">⚗️</div>
+        <div class="card-title-group">
+          <h2>Skill Creator</h2>
+          <span class="domain-tag">Meta / Claude Dev</span>
+        </div>
+      </div>
+      <p class="summary">Create new skills for Claude, improve existing ones, and measure skill performance with evals. Build, test, and benchmark custom skills — including variance analysis and A/B testing of prompts.</p>
+      <div class="divider"></div>
+      <div>
+        <div class="use-cases-label">Use Cases</div>
+        <div class="tags">
+          <span class="tag">Create new skills</span>
+          <span class="tag">Improve skills</span>
+          <span class="tag">Run skill evals</span>
+          <span class="tag">Benchmark performance</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Quick Reference Table -->
+  <div class="table-section">
+    <h2>Quick Reference Table</h2>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Skill</th>
+            <th>Category</th>
+            <th>What It Helps Claude Do</th>
+            <th>Top Use Cases</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>PDF</td>
+            <td>Documents</td>
+            <td>Read, extract, and analyze content from PDF files</td>
+            <td>Extract text, summarize reports, parse tables, answer questions from PDFs</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>DOCX</td>
+            <td>Documents</td>
+            <td>Create and edit Microsoft Word documents programmatically</td>
+            <td>Generate reports, create document templates, structured writing</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>XLSX</td>
+            <td>Documents</td>
+            <td>Create and edit Excel spreadsheets with formulas and charts</td>
+            <td>Financial models, data tables, multi-sheet workbooks</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>PPTX</td>
+            <td>Documents</td>
+            <td>Build PowerPoint slide decks from outlines or data</td>
+            <td>Executive decks, data presentations, speaker-note slides</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>Doc Co-authoring</td>
+            <td>Documents</td>
+            <td>Collaborate on long-form documents with consistent voice</td>
+            <td>Draft iteration, voice alignment, long-form content</td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td>Internal Comms</td>
+            <td>Documents</td>
+            <td>Write professional internal communications for any audience</td>
+            <td>Team updates, leadership memos, all-hands content</td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td>Canvas Design</td>
+            <td>Design</td>
+            <td>Generate print-quality visual layouts as PNG/PDF via Python</td>
+            <td>Posters, infographics, data visualizations, branded layouts</td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td>Algorithmic Art</td>
+            <td>Design</td>
+            <td>Create generative and procedural art with p5.js</td>
+            <td>Generative collections, particle systems, seeded art</td>
+          </tr>
+          <tr>
+            <td>9</td>
+            <td>Brand Guidelines</td>
+            <td>Design</td>
+            <td>Build complete brand identity and design token systems</td>
+            <td>Color palettes, typography, voice guides, style systems</td>
+          </tr>
+          <tr>
+            <td>10</td>
+            <td>Theme Factory</td>
+            <td>Design</td>
+            <td>Generate CSS/Tailwind design theme systems with tokens</td>
+            <td>Dark/light themes, spacing scales, component variables</td>
+          </tr>
+          <tr>
+            <td>11</td>
+            <td>Slack GIF Creator</td>
+            <td>Design</td>
+            <td>Create animated GIFs for Slack using PIL and easing</td>
+            <td>Reaction GIFs, team animations, looping visuals</td>
+          </tr>
+          <tr>
+            <td>12</td>
+            <td>Frontend Design</td>
+            <td>Engineering</td>
+            <td>Build production-grade, distinctive React/TypeScript UIs</td>
+            <td>React components, shadcn/ui, polished interfaces</td>
+          </tr>
+          <tr>
+            <td>13</td>
+            <td>Web Artifacts Builder</td>
+            <td>Engineering</td>
+            <td>Create self-contained interactive single-file web apps</td>
+            <td>Data explorers, visual playgrounds, interactive tools</td>
+          </tr>
+          <tr>
+            <td>14</td>
+            <td>Webapp Testing</td>
+            <td>Engineering</td>
+            <td>Write and run E2E tests with Playwright for web apps</td>
+            <td>Browser automation, visual regression, accessibility</td>
+          </tr>
+          <tr>
+            <td>15</td>
+            <td>MCP Builder</td>
+            <td>Engineering</td>
+            <td>Design and build custom MCP servers to extend Claude</td>
+            <td>Custom tools, API integrations, Claude capabilities</td>
+          </tr>
+          <tr>
+            <td>16</td>
+            <td>Claude API</td>
+            <td>Engineering</td>
+            <td>Build production apps with the Anthropic SDK and Claude API</td>
+            <td>API integration, streaming, tool use, vision, batching</td>
+          </tr>
+          <tr>
+            <td>17</td>
+            <td>Skill Creator</td>
+            <td>Meta</td>
+            <td>Create, improve, and benchmark Claude skills with evals</td>
+            <td>New skill authoring, skill optimization, performance testing</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <footer>
+    <p>Official skills from <a href="https://github.com/anthropics/skills" target="_blank">anthropics/skills</a> &nbsp;·&nbsp; Stored in <a href="https://github.com/JonBurstain/Claude_Skills" target="_blank">JonBurstain/Claude_Skills</a> &nbsp;·&nbsp; <a href="index.html">← Super-Skills</a></p>
+  </footer>
+
+</body>
+</html>

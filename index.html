@@ -17,6 +17,28 @@
       --tag-bg: #1e2240;
     }
 
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 40px;
+    }
+
+    nav a {
+      text-decoration: none;
+      padding: 8px 20px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: var(--surface);
+      transition: all 0.2s;
+    }
+
+    nav a:hover { border-color: var(--accent); color: var(--text); }
+    nav a.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
@@ -261,10 +283,15 @@
     <div class="logo">
       <div class="logo-icon">⚡</div>
     </div>
-    <div class="badge">Super-Skills Directory</div>
-    <h1>Claude Code Super-Skills</h1>
-    <p class="subtitle">10 domain-expert skill files loaded into Claude Code — each one merging<br>Perplexity Computer capabilities with Claude's engineering toolkit.</p>
+    <div class="badge">Skills Directory</div>
+    <h1>Claude Code Skills</h1>
+    <p class="subtitle">27 skills loaded into Claude Code — domain expert super-skills<br>and official Anthropic skills, all in one place.</p>
   </header>
+
+  <nav>
+    <a href="index.html" class="active">Super-Skills (10)</a>
+    <a href="anthropic-skills.html">Anthropic Official (17)</a>
+  </nav>
 
   <div class="grid">
 
@@ -591,7 +618,7 @@
   </div>
 
   <footer>
-    <p>Skills sourced from <a href="https://github.com/get-zeked/perplexity-super-skills" target="_blank">get-zeked/perplexity-super-skills</a> &nbsp;·&nbsp; Stored in <a href="https://github.com/JonBurstain/Claude_Skills" target="_blank">JonBurstain/Claude_Skills</a></p>
+    <p>Skills sourced from <a href="https://github.com/get-zeked/perplexity-super-skills" target="_blank">get-zeked/perplexity-super-skills</a> &nbsp;·&nbsp; Stored in <a href="https://github.com/JonBurstain/Claude_Skills" target="_blank">JonBurstain/Claude_Skills</a> &nbsp;·&nbsp; <a href="anthropic-skills.html">Anthropic Official Skills →</a></p>
   </footer>
 
 </body>
